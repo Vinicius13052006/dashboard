@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Nexora</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Nexora — plataforma de gestão inteligente para clientes, projetos, tarefas e resultados." />
+    <meta name="theme-color" content="#08080a" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // Aplica o tema antes da primeira pintura para evitar "flash" de cores.
+      try {
+        const raw = localStorage.getItem('nexora:settings');
+        const theme = raw ? JSON.parse(raw).theme : 'dark';
+        const light = theme === 'light' || (theme === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+        document.documentElement.classList.toggle('dark', !light);
+      } catch (_) {}
+    </script>
+    <script defer src="./script.js"></script>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
